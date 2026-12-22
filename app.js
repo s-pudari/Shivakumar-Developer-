@@ -27,3 +27,15 @@
   $$('.copy-email').forEach(button=>button.addEventListener('click',async()=>{let email=button.dataset.email;try{await navigator.clipboard.writeText(email);notify('Email copied to clipboard.')}catch{const t=document.createElement('textarea');t.value=email;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();notify(ok?'Email copied to clipboard.':email)}}));
   $('#year').textContent=new Date().getFullYear();
 })();
+
+const art=document.querySelector('.art');
+if(art&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ const hero=document.querySelector('#home');
+ hero.addEventListener('pointermove',e=>{
+ const box=hero.getBoundingClientRect();
+ art.style.setProperty('--x',((e.clientX-box.left)/box.width-.5)*14+'px');
+ art.style.setProperty('--y',((e.clientY-box.top)/box.height-.5)*12+'px');
+ });
+ hero.addEventListener('pointerleave',()=>{art.style.removeProperty('--x');art.style.removeProperty('--y')});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('header')&&document.querySelector('.menu').getAttribute('aria-expanded')==='true')document.querySelector('.menu').click()});
