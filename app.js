@@ -39,3 +39,37 @@ if(art&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').m
  hero.addEventListener('pointerleave',()=>{art.style.removeProperty('--x');art.style.removeProperty('--y')});
 }
 document.addEventListener('click',e=>{if(!e.target.closest('header')&&document.querySelector('.menu').getAttribute('aria-expanded')==='true')document.querySelector('.menu').click()});
+
+// Leave the native player available when JavaScript is disabled.
+(() => {
+  const videos = Array.from(document.querySelectorAll('.reel video'));
+  for (const video of videos) {
+    const start = video.parentElement.querySelector('.reel-start');
+    const showPlayer = () => {
+      start.hidden = true;
+      video.controls = true;
+    };
+    video.controls = false;
+    start.hidden = false;
+    start.addEventListener('click', () => {
+      showPlayer();
+      if (start.matches(':focus-visible')) video.focus({preventScroll: true});
+      video.play().catch(showPlayer);
+    });
+    video.addEventListener('play', () => {
+      showPlayer();
+      videos.forEach(other => { if (other !== video) other.pause(); });
+    });
+    video.addEventListener('ended', () => {
+      video.controls = false;
+      start.hidden = false;
+    });
+    video.addEventListener('error', () => {
+      showPlayer();
+      const message = document.createElement('p');
+      message.className = 'reel-error';
+      message.textContent = 'This video could not load. Please refresh to try again.';
+      video.parentElement.append(message);
+    }, {once: true});
+  }
+})();
