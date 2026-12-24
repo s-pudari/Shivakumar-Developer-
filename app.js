@@ -73,3 +73,25 @@ document.addEventListener('click',e=>{if(!e.target.closest('header')&&document.q
     }, {once: true});
   }
 })();
+
+// Count fixed event names in Netlify Observability. No form values or visitor IDs.
+(() => {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || location.protocol !== 'https:') return;
+  function count(name) {
+    fetch('/events/'+name, {credentials:'omit', referrerPolicy:'no-referrer', keepalive:true, cache:'no-store'}).catch(()=>{});
+  }
+  count('page-view');
+  document.querySelectorAll('.reel video').forEach(video => {
+    video.addEventListener('playing', () => {
+      const brand=video.getAttribute('src').split('/').pop().split('.')[0];
+      if (['snapchat','hackwave','propeers'].includes(brand)) count('play-'+brand);
+    }, {once:true});
+  });
+  document.addEventListener('click', e => {
+    const link=e.target.closest('a');
+    if (!link) return;
+    if (link.hasAttribute('download')) count(link.pathname.endsWith('Media-Kit.pdf')?'media-kit':'resume');
+    else if (link.protocol==='mailto:') count('email');
+    else if (link.closest('.project-actions')) count(link.hostname==='github.com'?'project-source':'project-demo');
+  });
+})();

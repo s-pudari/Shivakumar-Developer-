@@ -84,3 +84,25 @@ body,.site-header{background:#fbfcf7}.site-header{background:#fbfcf7ef}.mark{fon
   .more-partners{margin-top:42px}
   #brands .partners{text-align:center}
 }
+
+/* Portfolio details */
+h1,h2,h3{text-wrap:balance}
+.lead,.hero-desc,.project-info p,.campaign-copy{text-wrap:pretty}
+.campaign-copy{margin:12px 0 0;font:500 14px/1.6 var(--font)}
+.reel-screen{background:#102a21}
+.reel-title a,.kit-link,.code-log a{transition:color .2s ease}
+.reel-title a:hover,.kit-link:hover,.code-log a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready .reveal{transform:translateY(14px);transition-duration:.45s}
+ .motion-ready .reveal.visible{transform:none}
+}
+@media(max-width:760px){.footer>.wrap{flex-wrap:wrap;gap:12px 16px}.footer>.wrap>span{flex-basis:100%}}
+.channels{flex-wrap:wrap}
+.code-log{margin-top:40px;border-top:1px solid var(--line);font-size:15px}
+.code-log div{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:14px 0;align-items:baseline;border-bottom:1px solid var(--line)}
+.code-log div:first-child{display:flex;justify-content:space-between}
+.code-log div:first-child a,.code-log time{font-size:13px;font-weight:650;color:var(--muted)}
+.code-log a{color:var(--green)}
+.code-log h3{font-size:22px}
+#journey .timeline-item:first-child h3{color:var(--green)}
+@media(max-width:620px){.code-log div{grid-template-columns:1fr;gap:4px}.code-log{font-size:14px}.code-log h3{font-size:18px}}
